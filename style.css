@@ -1,0 +1,731 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Added color variables for requested palette */
+:root {
+  --primary: #17344e;
+  --secondary: #A8C3E8;
+  --accent: #b3902f;
+  --background: #E8EEF5;
+  --text: #2B2D42;
+  --glass-bg: rgba(232, 238, 245, 0.55);
+  --glass-border: rgba(43, 45, 66, 0.06);
+  --nav-offset: 50px; /* height to offset anchored elements from the fixed navbar */
+}
+
+/* Make browser scroll-to-anchor respect the fixed navbar */
+html {
+  scroll-padding-top: var(--nav-offset);
+}
+
+/* Ensure each section/header targeted by anchors is offset so its h1 isn't hidden */
+section[id], header[id] {
+  scroll-margin-top: calc(var(--nav-offset) + 8px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  /* background image with a light wash overlay */
+  background: linear-gradient(rgba(232,238,245,0.45), rgba(232,238,245,0.35)), url('background.png') center/cover fixed no-repeat;
+  background-color: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Essentials */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(58, 110, 165, 0.08);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+/* Navigation Bar */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2.5rem);
+  max-width: 1900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem; /* tightened horizontal padding */
+  z-index: 100;
+  background: rgba(232,238,245,0.6);
+  border-bottom: 1px solid rgba(43,45,66,0.06);
+  border-radius: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.navbar:hover,
+.navbar:focus-within {
+  transform: translateX(-50%) translateY(-4px);
+  box-shadow: 0 14px 40px rgba(179,144,47,0.12); /* accent tint */
+  border-color: rgba(179,144,47,0.28);
+  background: linear-gradient(180deg, rgba(179,144,47,0.03), rgba(232,238,245,0.66));
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.6rem;
+  display: inline-block;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(179,144,47,0.08); /* accent tint */
+  background: rgba(179,144,47,0.03);
+  color: var(--accent);
+  outline: none;
+}
+
+.nav-links a.active {
+  background: rgba(23,52,78,0.06);
+  color: var(--primary);
+}
+
+/* Mobile Menu (removed responsive rules) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: var(--text);
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+/* Hero Section */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.25rem; /* reduced padding */
+}
+
+.hero-content {
+  max-width: 900px; /* decrease header width */
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content h1 span {
+  color: #3A6EA5;
+}
+
+.btn-primary {
+  display: inline-block;
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* Make all button-like elements use the accent hover/focus treatment */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn-primary {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+button:hover,
+button:focus,
+input[type="button"]:hover,
+input[type="button"]:focus,
+input[type="submit"]:hover,
+input[type="submit"]:focus,
+input[type="reset"]:hover,
+input[type="reset"]:focus,
+.btn-primary:hover,
+.btn-primary:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(179,144,47,0.12); /* accent tint */
+  border-color: rgba(179,144,47,0.28);
+  outline: none;
+}
+
+/* Logo (hero) */
+.hero-logo {
+  width: 220px;
+  max-width: 60%;
+  height: auto;
+  margin: 0 auto 1.25rem;
+  display: block;
+}
+
+/* Sections */
+.glass-section {
+  margin: 6rem auto; /* reduced top margin */
+  padding: 1.5rem; /* reduced padding so content is nearer edges */
+  max-width: calc(100% - 2rem); /* allow content to reach close to viewport sides */
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr; /* single column layout for main sections */
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.glass-section > h1,
+.glass-section > .lead,
+.glass-section > p.lead,
+.glass-section > a.btn-primary {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.glass-section .lead {
+  margin-bottom: 1rem;
+  color: rgba(43,45,66,0.85);
+}
+
+.glass-section section {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(43,45,66,0.06);
+  padding: 1.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(43,45,66,0.04);
+  display: flex; /* ensure cards can stretch vertically */
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.glass-section section:hover,
+.glass-section section:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(179,144,47,0.12); /* accent tint */
+  border-color: rgba(179,144,47,0.28);
+  background: linear-gradient(180deg, rgba(179,144,47,0.03), rgba(255,255,255,0.04));
+}
+
+.glass-section section h2 {
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.glass-section section:hover h2,
+.glass-section section:focus-within h2 {
+  color: var(--accent);
+}
+
+.glass-section section p,
+.glass-section section ul {
+  color: rgba(43,45,66,0.85);
+  line-height: 1.5;
+}
+
+.glass-section section ul {
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+}
+
+/* Ensure the CTA sits nicely under the grid */
+.glass-section > a.btn-primary {
+  justify-self: center;
+  margin-top: 0.5rem;
+}
+
+/* Square photo container for program cards */
+.card-photo {
+  width: 100%;
+  padding-top: 100%; /* 1:1 aspect ratio */
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.card-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Carousel styles */
+.carousel {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column; /* stack track and dots */
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.carousel-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-track-wrapper {
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.carousel-item {
+  min-width: 280px;
+  flex: 0 0 auto;
+  padding: 0.5rem;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  display: block;
+}
+
+.carousel-btn {
+  background: rgba(255,255,255,0.85);
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.carousel-btn:hover {
+  transform: translateY(-3px);
+}
+
+.carousel-dots {
+  display: flex !important;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+  opacity: 1;
+}
+
+.carousel-dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.18);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.carousel-dots button:hover {
+  transform: scale(1.15);
+  background: rgba(0,0,0,0.28);
+}
+
+.carousel-dots button.active {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(23,52,78,0.06);
+}
+
+/* Contact Section */
+.contact-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(232,238,245,0.18);
+  border: none;
+  padding: 1rem;
+  border-radius: 1rem;
+  color: var(--text);
+  resize: none;
+  font-size: 1rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(43,45,66,0.45);
+}
+
+.contact-form button {
+  align-self: center;
+  cursor: pointer;
+}
+
+/* Contact page: two-column layout */
+#contact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Keep heading and lead full width */
+#contact > h1,
+#contact > .lead {
+  grid-column: 1 / -1;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  background: rgba(58,110,165,0.03);
+  color: var(--text);
+}
+
+/* Offices flow layout: left-to-right wrapping rows */
+.office-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.office-card {
+  text-align: center;
+  padding: 0.4rem; /* slightly reduced padding */
+  flex: 0 0 150px; /* narrower card width */
+  border-radius: 0.5rem; /* match image corner radius */
+  overflow: hidden; /* ensure child image corners align and no bleed */
+  background: transparent; /* make card background transparent */
+  border: none; /* remove border from glass base */
+  box-shadow: none; /* remove shadow so card blends */
+}
+
+/* Remove glass visual on office cards so they appear truly transparent */
+.office-card.glass {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  /* keep the compact padding */
+  padding: 0.4rem !important;
+}
+
+.office-card img {
+  width: 72px; /* smaller image */
+  height: 72px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin: 0 0 0.5rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.office-card h3 {
+  font-size: 0.9rem; /* slightly smaller name */
+  margin: 0.2rem 0 0.1rem;
+}
+
+.office-card .position {
+  font-size: 0.75rem; /* slightly smaller position */
+  margin-bottom: 0.15rem;
+}
+
+.office-card .dept {
+  font-size: 0.68rem; /* slightly smaller dept */
+  margin-top: 0;
+  color: rgba(43,45,66,0.7);
+}
+
+/* Office card hover/focus effects */
+.office-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  will-change: transform, box-shadow;
+}
+.office-card img {
+  transition: transform 260ms ease;
+}
+.office-card h3,
+.office-card .position,
+.office-card .dept {
+  transition: color 220ms ease;
+}
+
+.office-card:hover,
+.office-card:focus-within {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.04); /* subtle tint */
+  box-shadow: 0 10px 30px rgba(23,52,78,0.06);
+}
+
+.office-card:hover img,
+.office-card:focus-within img {
+  transform: scale(1.08);
+}
+
+/* Hover color overrides: accent the name, keep position muted */
+.office-card:hover h3,
+.office-card:focus-within h3 {
+  color: var(--accent) !important;
+}
+
+.office-card:hover .position,
+.office-card:focus-within .position {
+  color: rgba(43,45,66,0.85) !important; /* keep position color consistent */
+}
+
+.office-card:focus-within {
+  outline: 2px solid rgba(26,88,142,0.12);
+  outline-offset: 3px;
+}
+
+/* Make ABOUT and PROGRAMS use a 3-column grid while other sections remain single-column */
+#about.glass-section,
+#programs.glass-section {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Services: use a 2-column grid */
+#services.glass-section {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Desktop-only overrides: neutralize narrow-screen responsive rules */
+/* This forces the desktop layout regardless of viewport width */
+.nav-links {
+  display: flex !important;
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  gap: 2rem !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+.nav-links.active {
+  display: flex !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.menu-toggle {
+  display: none !important; /* hide hamburger on all sizes */
+}
+
+.nav-links a {
+  display: inline-block !important;
+  padding: 0.35rem 0.6rem !important;
+}
+
+/* Keep office cards desktop size and layout */
+.office-card {
+  flex: 0 0 150px !important;
+  padding: 0.4rem !important;
+}
+
+/* Enforce desktop grid layouts for key sections */
+#about.glass-section,
+#programs.glass-section {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+#services.glass-section {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+/* Ensure office grids lay out left-to-right on desktop */
+#offices .office-grid {
+  justify-content: flex-start !important;
+}
+
+/* Ensure carousel dots remain visible but do not depend on responsive logic */
+.carousel-dots { display: flex !important; opacity: 1 !important; }
+
+/* Remove any unintended overrides from earlier media queries */
+@media all {
+  /* reset any media query changes by reapplying desktop defaults */
+  .glass-section { grid-template-columns: 1fr !important; }
+  /* then reapply the section-specific desktop templates above */
+  #about.glass-section, #programs.glass-section { grid-template-columns: repeat(3,1fr) !important; }
+  #services.glass-section { grid-template-columns: repeat(2,1fr) !important; }
+}
+
+/* Hide navbar on narrow screens */
+@media (max-width: 768px) {
+  .navbar {
+    display: none !important;
+  }
+}
+
+/* Hide offices section on narrow screens */
+@media (max-width: 768px) {
+  #offices {
+    display: none !important;
+  }
+}
+
+/* Hide the 'Send us a message' form in the Contact section on narrow screens */
+@media (max-width: 768px) {
+  #contact .contact-section {
+    display: none !important;
+  }
+}
+
+/* Stack ABOUT section into one column on narrow screens */
+@media (max-width: 768px) {
+  #about.glass-section {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Ensure About cards size to content on narrow screens */
+@media (max-width: 768px) {
+  #about.glass-section section {
+    min-height: auto !important;
+    height: auto !important;
+    align-self: start !important;
+  }
+}
+
+/* Stack PROGRAMS into one column on narrow screens and allow card height to flow */
+@media (max-width: 768px) {
+  #programs.glass-section {
+    grid-template-columns: 1fr !important;
+  }
+  #programs.glass-section section {
+    min-height: auto !important;
+    height: auto !important;
+    align-self: start !important;
+  }
+}
+
+/* Stack SERVICES into one column on narrow screens and allow card height to flow */
+@media (max-width: 768px) {
+  #services.glass-section {
+    grid-template-columns: 1fr !important;
+  }
+  #services.glass-section section {
+    min-height: auto !important;
+    height: auto !important;
+    align-self: start !important;
+  }
+}
+
+/* Prevent services cards overflowing on narrow screens */
+@media (max-width: 768px) {
+  #services.glass-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    overflow: hidden !important;
+  }
+
+  #services.glass-section section {
+    box-sizing: border-box;
+    width: 100% !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+  }
+
+  /* ensure any images or media inside services scale down */
+  #services.glass-section img,
+  #services.glass-section video,
+  #services.glass-section iframe {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* hide the carousel entirely on narrow screens */
+  #services .carousel,
+  #services .carousel-row,
+  #services .carousel-track-wrapper,
+  #services .carousel-dots {
+    display: none !important;
+  }
+}
+
+/* Add image container under each Services card on narrow screens */
+@media (max-width: 768px) {
+  #services.glass-section section::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 140px; /* image container height */
+    margin-top: 0.75rem;
+    border-radius: 0.6rem;
+    background-image: url('image.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 6px 18px rgba(43,45,66,0.06);
+  }
+  /* Ensure the pseudo-element does not interfere with focus outlines */
+  #services.glass-section section:focus-within::after {
+    box-shadow: 0 8px 22px rgba(23,52,78,0.08);
+  }
+}
+

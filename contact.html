@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Sample Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="logo">Sample <span>Academy</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#programs">Programs</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#offices">Offices</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="menu-toggle">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </nav>
+
+  <main class="glass-section glass" id="contact">
+    <h1>Contact Us</h1>
+
+    <p class="lead">We're happy to answer questions or schedule a visit. Reach out and we'll get back to you shortly.</p>
+
+    <section>
+      <h2>Get in Touch</h2>
+      <p><strong>Phone:</strong> (555) 123-4567</p>
+      <p><strong>Email:</strong> admissions@sampleacademy.edu</p>
+      <p><strong>Address:</strong> 123 Learning Lane, Hometown, ST 12345</p>
+    </section>
+
+    <section>
+      <h2>Office Hours</h2>
+      <ul>
+        <li>Mon–Fri: 8:00 AM – 4:00 PM</li>
+        <li>Sat: 9:00 AM – 12:00 PM (by appointment)</li>
+        <li>Sun: Closed</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Enrollment (Student Admission)</h2>
+      <p>If you are a family seeking enrollment or have questions about student admission, please contact our Enrollment team for application support, enrollment steps, and welcome information:</p>
+      <p><strong>Phone:</strong> (555) 222-3344</p>
+      <p><strong>Email:</strong> enrollment@sampleacademy.edu</p>
+      <p><em>Best for:</em> new student enrollment, registration steps, program placement, and orientation details.</p>
+    </section>
+
+    <section>
+      <h2>Application (Human Resource)</h2>
+      <p>If you are applying for a position or inquiring about careers, our Human Resources team manages job postings, application status, and hiring processes:</p>
+      <p><strong>Phone:</strong> (555) 333-7788</p>
+      <p><strong>Email:</strong> hr@sampleacademy.edu</p>
+      <p><em>Best for:</em> staff applications, employment verification, recruitment events, and HR-related inquiries.</p>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 Sample Academy</footer>
+
+  <script>
+    document.querySelector('.menu-toggle')?.addEventListener('click', function () {
+      document.querySelector('.nav-links')?.classList.toggle('active');
+    });
+    // close mobile menu on nav click
+    document.querySelectorAll('.nav-links a')?.forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links')?.classList.remove('active')));
+  </script>
+</body>
+</html>
